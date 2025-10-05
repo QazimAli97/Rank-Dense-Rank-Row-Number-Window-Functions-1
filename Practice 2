@@ -1,0 +1,20 @@
+select *,ROW_NUMBER() over(partition by subject order by marks desc) [Row Number]
+from Students
+
+select *,ROW_NUMBER() over(partition by subject order by marks) [Row Number asc]
+from Students
+
+select * from Students
+
+select *,ROW_NUMBER() over(partition by student_name order by marks desc) [Row Number]
+from Students
+
+
+select *,Rank() over(partition by subject order by marks desc) [Rank Desc]
+from Students
+
+select *, DENSE_RANK() Over(partition by subject order by marks desc) [Dense Rank desc]
+from Students
+
+select *, DENSE_RANK() Over(partition by student_name order by marks desc) [Dense Rank desc]
+from Students
